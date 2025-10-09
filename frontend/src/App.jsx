@@ -8,12 +8,12 @@ import MyProfiles from './Pages/MyProfile'
 import Contact from './Pages/Contact'
 import About from './Pages/About'
 import Appointment from './Pages/Appointment'
-
-
+import Navbar from './Components/Navbar'
 
 function App() {
   return (
     <div className='mx-4 sm:mx-[10%]'>
+      <Navbar />
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/doctors' element = {<Doctors />} />
@@ -24,8 +24,6 @@ function App() {
          <Route path='/contact' element={<Contact />}/>
          <Route path='/my-appointments' element={<MyAppointments />} />
          <Route path='/my-appointments/:docId' element={<Appointment />} />
-
-
       </Routes>
     </div>
   )
