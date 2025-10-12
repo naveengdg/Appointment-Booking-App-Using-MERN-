@@ -11,7 +11,7 @@ const Navbar = () => {
   const[showMenu , setShowMeny] = useState(false);
   return (
     // apply css styles to this website
-    <div className='flex items-center justify-between text-sm py-4 mb-5 border-b border-b-gray-400'>
+    <div className='flex items-center justify-between text-sm py-4 mtext- border-b border-text-ray-400'>
       <img className='w-44 cursor-pointer ' src={assets.logo} alt="" />
       <ul className='hidden md:flex items-start gap-5 font-medium'>
         <NavLink to='/'>
@@ -37,15 +37,14 @@ const Navbar = () => {
             ? <div className='flex items-center gap-2 cursor-pointer group relative'>
               <img src={assets.profile_pic} alt="" className='w-8 rounded-full'/>
               <img src={assets.dropdown_icon} alt="" className='w-2.5' />
-              <div className='absolute top-0 right-0'>
-              <div>
-                <p>My Profile</p>
-                <p>My Appointment</p>
-                <p>Logout</p>
+              <div className='absolute top-0 right-0 pt-14 text-base font-medium text-gray-600 z-20 hidden group-hover:block'>
+              <div className='min-w-48 bg-stone-100 rounded flex flex-col gap-4 p-4'>
+                <p onClick={()=>{navigate('my-profile')}} className='hover:text-black cusror-pointer'>My Profile</p>
+                <p onClick={()=>{navigate('my-appointments')}} className='hover:text-black cusror-pointer'>My Appointment</p>
+                <p onClick={()=>{setToken(false)}} className='hover:text-black cusror-pointer'>Logout</p>
               </div>
             </div>
             </div>
-            
             :<button onClick={()=>navigate('/login')} className='bg-primary text-white py-3 px-8 rounded-full font-light hidden md:block cursor-pointer'>Create Account</button>
           }
       </div>
